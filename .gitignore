@@ -5,3 +5,5 @@ node_modules/
 certs/
 .superpowers/
 app/data/
+report/build/node_modules/
+report/build/tmp/

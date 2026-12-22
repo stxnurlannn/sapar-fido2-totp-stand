@@ -11,9 +11,9 @@
 5. Bindel N., Cremers C., Zhao M. FIDO2, CTAP 2.1, and WebAuthn 2: Provable Security and Post-Quantum Instantiation // Proc. 44th IEEE Symposium on Security and Privacy (SP 2023). – 2023. – P. 1471–1490. – DOI: 10.1109/SP46215.2023.10179454
 6. Würsching L., Putz F., Haesler S., Hollick M. FIDO2 the Rescue? Platform vs. Roaming Authentication on Smartphones // Proc. CHI Conference on Human Factors in Computing Systems (CHI '23). – 2023. – DOI: 10.1145/3544548.3580993
 7. Gilsenan C., Shakir F., Alomar N., Egelman S. Security and Privacy Failures in Popular 2FA Apps // Proc. 32nd USENIX Security Symposium. – 2023. – P. 2079–2096.
-8. Daffalla A. et al. A Framework for Abusability Analysis: The Case of Passkeys in Interpersonal Threat Models // Proc. 34th USENIX Security Symposium. – 2025.
+8. Daffalla A., Bhattacharya A., Wilder J., Chatterjee R., Dell N., Bellini R., Ristenpart T. A Framework for Abusability Analysis: The Case of Passkeys in Interpersonal Threat Models // Proc. 34th USENIX Security Symposium. – 2025. – P. 7819–7838.
 
-> 7-мақаланың авторлар тізімі мен 8-мақаланың толық авторлары мен беттері ТЖ-ға енгізер алдында баспагер бетінен қайта тексеріледі.
+> 7 және 8-мақалалардың авторлары мен беттері USENIX беттерінен тексерілді.
 
 ## Стандарттар мен нормативтік құжаттар
 
@@ -29,3 +29,4 @@
 18. MITRE ATT&CK: T1566.002, T1557, T1539, T1110.001, T1110.004, T1111, T1550. – https://attack.mitre.org
 19. OWASP Authentication Cheat Sheet / Multifactor Authentication Cheat Sheet. – https://cheatsheetseries.owasp.org
 20. Инструкция по подготовке и оформлению выпускных работ/проектов и курсовых работ/проектов: И УЕ 203-2022. – Актау: Университет Есенова, 2025.
+21. Card S.K., Moran T.P., Newell A. The Keystroke-Level Model for User Performance Time with Interactive Systems // Communications of the ACM. – 1980. – Vol. 23, No. 7. – P. 396–410.

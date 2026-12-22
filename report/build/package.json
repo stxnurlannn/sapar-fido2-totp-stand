@@ -1,0 +1,10 @@
+{
+  "name": "sapar-report-builder",
+  "private": true,
+  "description": "Түсіндірме жазбаны (docx) results/ деректерінен құрастыру",
+  "type": "commonjs",
+  "dependencies": {
+    "docx": "^9.19.0",
+    "pptxgenjs": "^3.12.0"
+  }
+}

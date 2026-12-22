@@ -7,7 +7,6 @@ COPY lib ./lib
 COPY experiments ./experiments
 COPY *.js entrypoint.sh ./
 ENV NODE_NO_WARNINGS=1
-# pwuser (uid 1000) – нәтиже файлдары хостта root-қа тиесілі болмауы үшін
 USER pwuser
 ENTRYPOINT ["bash", "/runner/entrypoint.sh"]
 CMD ["node", "smoke.js"]

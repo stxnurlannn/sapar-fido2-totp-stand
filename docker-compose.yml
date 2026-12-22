@@ -54,7 +54,10 @@ services:
   runner:
     build: ./runner
     profiles: [runner]
+    # Хост пайдаланушысының UID/GID-і: results/ файлдары хостта сізге тиесілі болады
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
     environment:
+      HOME: /tmp/runner-home
       REAL: https://auth.sapar.test
       PHISH: https://auth-sapar.test
       PHISH_ADMIN: http://phish:4000

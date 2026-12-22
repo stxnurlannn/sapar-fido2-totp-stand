@@ -1,0 +1,90 @@
+# Веб-қосымшаға FIDO2/WebAuthn және TOTP аутентификациясын енгізу
+
+«Компьютерлік жүйелер мен желілердің қауіпсіздік жүйелерін әзірлеу» пәні бойынша емтихандық жоба (4-кестедегі №10 тақырып).
+
+Шартты тапсырыс беруші – ойдан шығарылған «Сапар Логистика» ЖШС көлік-логистикалық компаниясы. Оның қызметкерлер порталына көпфакторлы аутентификация енгізіледі және оның фишингке төзімділігі оқшауланған стендте өлшенеді.
+
+## Не бар
+
+- **Портал (`app/`):**
+  - тіркелу, құпиясөзбен кіру (scrypt);
+  - TOTP (RFC 6238, өз іске асыруымыз, QR-код);
+  - FIDO2/WebAuthn: екінші фактор ретінде де, құпиясөзсіз passkey ретінде де;
+  - қалпына келтіру кодтары, кіру журналы.
+- **Қорғау шаралары:**
+  - TOTP replay қорғауы;
+  - 5 қате әрекеттен кейін аккаунтты 15 минутқа бұғаттау;
+  - IP бойынша кіру шектеуі (5 минутта 20 әрекет);
+  - бір реттік WebAuthn challenge (TTL 5 минут);
+  - origin және RP ID тексеру, signCount тексеру;
+  - CSRF, `HttpOnly`/`Secure`/`SameSite` cookie, сессия ID-ін жаңарту;
+  - TOTP құпиясы AES-256-GCM-мен шифрланады.
+
+  `HARDENING=off` айнымалысы алғашқы үш шараны өшіреді. Бұл салыстыруға арналған базалық нұсқа.
+- **Стенд (`docker-compose.yml`):** оқшауланған желі, Nginx TLS, AitM фишинг проксиі (`phish/`), эксперимент жүргізуші (`runner/`). Толығырақ: [docs/stand.md](docs/stand.md).
+- **Эксперименттер (`runner/experiments/`):** E1–E6. Нәтижелер `results/` қалтасында, тест сценарийлерінің кестесі: [docs/test-scenarios.md](docs/test-scenarios.md).
+
+## Талаптар
+
+- Docker 24+ және Docker Compose v2+
+- Node.js 22.13+ (тек unit-тесттер мен `scripts/setup.sh` үшін)
+- OpenSSL
+
+## Іске қосу
+
+```bash
+bash scripts/setup.sh                 # .env және стенд сертификаттары
+docker compose up -d --build          # портал + proxy + phish
+docker compose --profile runner run --rm runner   # түтін тесті: 4 кіру әдісі
+```
+
+Unit-тесттер:
+
+```bash
+cd app && npm ci && npm test
+cd ../phish && npm test
+```
+
+Барлық эксперимент екі режимде (off/on) жүреді. Ол 30–60 минут алуы мүмкін:
+
+```bash
+bash scripts/run-experiments.sh
+```
+
+Тек таңдалған эксперименттерді іске қосу:
+
+```bash
+bash scripts/run-experiments.sh e1-phishing e3-totp-replay
+```
+
+## Нақты кілтпен демонстрация (хост браузері)
+
+1. `/etc/hosts` файлына мына жолды қосыңыз: `127.0.0.1 auth.sapar.test auth-sapar.test`
+2. `certs/ca.crt` сертификатын браузерге сенімді CA ретінде импорттаңыз (Chrome: Settings → Privacy and security → Security → Manage certificates → Authorities → Import).
+3. Демо режимін іске қосыңыз:
+
+   ```bash
+   docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d --build
+   ```
+
+   Бұл кезде proxy тек `127.0.0.1:443` портына шығады.
+4. `https://auth.sapar.test` ашыңыз да, тіркеліңіз. «Қауіпсіздік» бетінде кілт қосыңыз (телефон, Windows Hello, YubiKey) немесе TOTP қосыңыз.
+5. Фишингті көрсету үшін `https://auth-sapar.test` ашыңыз:
+   - құпиясөз және TOTP арқылы кіру сәтті өтеді, ал шабуылдаушы `http://10.10.0.20:4000/__loot` арқылы cookie-ді алады (стенд ішінен);
+   - кілт жалған доменде жұмыс істемейді.
+
+## Этика және оқшаулау
+
+Барлық шабуыл тек өз стендіміздің ішінде, тек өз порталымызға қарсы жүргізіледі. `stand` желісі `internal: true`, яғни сыртқы желіге шығу жоқ. Нақты дербес деректер қолданылмайды. Тест API (`/__test/*`) тек `TEST_API_TOKEN` берілгенде қосылады және тек стендке арналған.
+
+## Құрылымы
+
+```
+app/        портал (src/security/* – криптографиялық логика, src/routes/* – маршруттар)
+phish/      AitM фишинг проксиі (тек стенд)
+runner/     Playwright эксперименттері, statistics, summarize
+proxy/      nginx.conf
+scripts/    setup.sh, gen-certs.sh, run-experiments.sh
+results/    эксперимент нәтижелері (raw.csv, summary.json, summary.md)
+docs/       стенд, тест сценарийлері, дизайн және жоспар
+```

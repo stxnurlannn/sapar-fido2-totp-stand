@@ -5,6 +5,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 bash scripts/setup.sh
+export HOST_UID="$(id -u)" HOST_GID="$(id -g)"
+mkdir -p results
 EXPS=("$@")
 [ ${#EXPS[@]} -eq 0 ] && EXPS=(e1-phishing e2-totp-bruteforce e3-totp-replay e4-stuffing e5-webauthn-replay e6-ux)
 

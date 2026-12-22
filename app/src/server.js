@@ -52,16 +52,14 @@ function createApp({ config, db }) {
   });
 
   const deps = { db, config, limiters, challenges };
+  // Тест API тек TEST_API_TOKEN берілгенде қосылады; әйтпесе бар екені де білінбейді (404)
   if (config.testApiToken) app.use('/__test', require('./routes/testapi')(deps));
+  else app.use('/__test', (req, res) => res.status(404).json({ ok: false }));
   app.use(csrf);
   app.use(require('./routes/auth')(deps));
-  for (const name of ['totp', 'webauthn', 'security']) {
-    try {
-      app.use(require(`./routes/${name}`)(deps));
-    } catch (e) {
-      if (e.code !== 'MODULE_NOT_FOUND' || !String(e.message).includes(`routes/${name}`)) throw e;
-    }
-  }
+  app.use(require('./routes/totp')(deps));
+  app.use(require('./routes/webauthn')(deps));
+  app.use(require('./routes/security')(deps));
 
   app.use((req, res) => res.status(404).render('error', { title: 'Табылмады', message: 'Бет табылмады' }));
   // eslint-disable-next-line no-unused-vars

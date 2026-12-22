@@ -1,0 +1,71 @@
+<%- include('partials/header') %>
+<h1>Қауіпсіздік баптаулары</h1>
+<meta name="csrf" content="<%= csrf %>">
+<% if (added) { %><p class="ok" data-testid="key-added">Кілт сәтті тіркелді.</p><% } %>
+
+<h2>Қауіпсіздік кілттері және passkey (FIDO2/WebAuthn)</h2>
+<p>Фишингке төзімді әдіс: кілт тек осы сайттың нақты домені үшін жұмыс істейді.</p>
+<% if (keys.length === 0) { %><p>Тіркелген кілт жоқ.</p><% } else { %>
+<table data-testid="keys">
+  <tr><th>Атауы</th><th>Тіркелген</th><th></th></tr>
+  <% for (const k of keys) { %>
+  <tr>
+    <td>
+      <form method="post" action="/security/keys/<%= encodeURIComponent(k.id) %>/rename" class="row">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <input name="name" value="<%= k.name %>" maxlength="40" aria-label="Кілт атауы">
+        <button class="secondary" type="submit">Сақтау</button>
+      </form>
+    </td>
+    <td><%= new Date(k.created_at).toLocaleString('kk-KZ') %></td>
+    <td>
+      <form method="post" action="/security/keys/<%= encodeURIComponent(k.id) %>/delete">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <button class="danger" type="submit">Өшіру</button>
+      </form>
+    </td>
+  </tr>
+  <% } %>
+</table>
+<% } %>
+<div class="row">
+  <input data-testid="key-name" placeholder="Кілт атауы (мысалы, Ноутбук)" maxlength="40" value="Кілт">
+  <button type="button" id="add-key" data-testid="add-key">+ Кілт / passkey қосу</button>
+</div>
+<p class="error" data-testid="webauthn-error" hidden></p>
+
+<h2>Аутентификатор қосымшасы (TOTP)</h2>
+<p data-testid="totp-status">Күйі: <%= user.totp_enabled ? 'қосулы' : 'өшірулі' %></p>
+<% if (user.totp_enabled) { %>
+<form method="post" action="/security/totp/disable" class="row">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <input type="password" name="password" placeholder="Құпиясөз" required aria-label="Құпиясөз">
+  <button class="danger" type="submit">TOTP өшіру</button>
+</form>
+<% } else { %>
+<p><a href="/security/totp/setup" data-testid="totp-setup-link">TOTP қосу →</a></p>
+<% } %>
+
+<h2>Қалпына келтіру кодтары</h2>
+<p>Қалған кодтар: <strong data-testid="recovery-left"><%= recoveryLeft %></strong></p>
+<form method="post" action="/security/recovery/regenerate">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <button class="secondary" type="submit" data-testid="recovery-regenerate">Жаңа кодтар жасау</button>
+</form>
+
+<h2>Соңғы кіру оқиғалары</h2>
+<table data-testid="events">
+  <tr><th>Уақыты</th><th>Оқиға</th><th>Әдіс</th><th>Нәтиже</th><th>IP</th></tr>
+  <% for (const e of events) { %>
+  <tr>
+    <td><%= new Date(e.ts).toLocaleString('kk-KZ') %></td>
+    <td><%= e.event %></td>
+    <td><%= e.method || '' %></td>
+    <td><%= e.ok ? '✔' : '✘ ' + (e.detail || '') %></td>
+    <td><%= e.ip %></td>
+  </tr>
+  <% } %>
+</table>
+<script src="/vendor/swa.js"></script>
+<script src="/static/webauthn.js"></script>
+<%- include('partials/footer') %>

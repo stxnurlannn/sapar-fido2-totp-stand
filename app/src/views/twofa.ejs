@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+<h1>Екінші фактор</h1>
+<p>Құпиясөз дұрыс. Енді жеке басыңызды екінші әдіспен растаңыз.</p>
+<% if (error) { %><p class="error" role="alert" data-testid="twofa-error"><%= error %></p><% } %>
+<meta name="csrf" content="<%= csrf %>">
+<% if (hasKeys) { %>
+<h2>Қауіпсіздік кілті / passkey</h2>
+<button type="button" id="webauthn-2fa" data-testid="webauthn-2fa">🔑 Кілтпен растау</button>
+<p class="error" data-testid="webauthn-error" hidden></p>
+<% } %>
+<% if (hasTotp) { %>
+<h2>Аутентификатор қосымшасындағы код</h2>
+<form method="post" action="/login/totp">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label>6 таңбалы код <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" required autofocus data-testid="totp-code"></label>
+  <button type="submit" data-testid="totp-submit">Растау</button>
+</form>
+<% } %>
+<details>
+  <summary>Құрылғыңыз жоқ па? Қалпына келтіру коды</summary>
+  <form method="post" action="/login/recovery">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>Код (xxxx-xxxx) <input name="code" autocomplete="off" required data-testid="recovery-code"></label>
+    <button type="submit" class="secondary" data-testid="recovery-submit">Кодпен кіру</button>
+  </form>
+</details>
+<script src="/vendor/swa.js"></script>
+<script src="/static/webauthn.js"></script>
+<%- include('partials/footer') %>

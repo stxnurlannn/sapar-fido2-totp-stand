@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<h1><%= title %></h1>
+<% if (codes) { %>
+<p><strong>Бұл кодтарды қазір сақтап алыңыз – олар қайта көрсетілмейді.</strong> Әр код бір рет қана жұмыс істейді. Телефон немесе кілт жоғалса, осы кодпен кіре аласыз.</p>
+<ul class="codes" data-testid="recovery-codes">
+<% for (const c of codes) { %><li><%= c %></li>
+<% } %></ul>
+<% } else { %>
+<p class="ok">Екінші фактор сәтті қосылды.</p>
+<% } %>
+<p><a href="/security">Қауіпсіздік бетіне оралу →</a></p>
+<%- include('partials/footer') %>

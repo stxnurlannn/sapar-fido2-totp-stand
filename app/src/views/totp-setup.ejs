@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<h1>Аутентификатор қосымшасын қосу (TOTP)</h1>
+<ol>
+  <li>Google Authenticator, Microsoft Authenticator немесе басқа TOTP қосымшасын ашыңыз.</li>
+  <li>QR-кодты сканерлеңіз немесе құпия кілтті қолмен енгізіңіз.</li>
+  <li>Қосымша көрсеткен 6 таңбалы кодты төменге жазыңыз.</li>
+</ol>
+<p><img src="<%= qr %>" alt="TOTP QR-коды" width="220" height="220"></p>
+<p>Құпия кілт: <span class="secret" data-testid="totp-secret"><%= secret %></span></p>
+<% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+<form method="post" action="/security/totp/confirm">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label>Растау коды <input name="code" inputmode="numeric" autocomplete="one-time-code" required data-testid="totp-confirm-code"></label>
+  <button type="submit" data-testid="totp-confirm">Растау және қосу</button>
+</form>
+<%- include('partials/footer') %>

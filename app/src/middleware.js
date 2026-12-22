@@ -30,7 +30,7 @@ function csrf(req, res, next) {
 
 function requireLogin(req, res, next) {
   if (req.session.userId) return next();
-  if (req.accepts(['html', 'json']) === 'json' && req.is('json')) return res.status(401).json({ ok: false, error: 'login' });
+  if (req.is('json')) return res.status(401).json({ ok: false, error: 'login' });
   return res.redirect('/login');
 }
 

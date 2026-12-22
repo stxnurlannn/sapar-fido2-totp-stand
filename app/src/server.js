@@ -30,9 +30,9 @@ function createApp({ config, db }) {
     next();
   });
   app.use('/static', express.static(path.join(__dirname, '..', 'public')));
-  app.get('/vendor/swa.js', (req, res) =>
-    res.sendFile(require.resolve('@simplewebauthn/browser/dist/bundle/index.umd.min.js'))
-  );
+  // Пакеттің "exports" өрісі ішкі жолды require.resolve-қа бермейді, сондықтан файлды тікелей береміз
+  const swaBundle = path.join(__dirname, '..', 'node_modules', '@simplewebauthn', 'browser', 'dist', 'bundle', 'index.umd.min.js');
+  app.get('/vendor/swa.js', (req, res) => res.type('application/javascript').sendFile(swaBundle));
   app.use(express.urlencoded({ extended: false, limit: '20kb' }));
   app.use(express.json({ limit: '50kb' }));
   app.use(

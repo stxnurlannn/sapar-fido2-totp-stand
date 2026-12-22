@@ -55,3 +55,11 @@ test('2fa режимі pending-сіз → 401', async () => {
   const r = await a.post('/webauthn/auth/options').set('x-csrf-token', csrf).send({ mode: '2fa' });
   assert.strictEqual(r.status, 401);
 });
+
+test('/vendor/swa.js браузер кітапханасы JavaScript ретінде беріледі', async () => {
+  const { app } = makeApp();
+  const r = await request(app).get('/vendor/swa.js');
+  assert.strictEqual(r.status, 200);
+  assert.match(r.headers['content-type'], /javascript/);
+  assert.match(r.text, /SimpleWebAuthnBrowser/);
+});

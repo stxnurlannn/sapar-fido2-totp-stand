@@ -1,0 +1,71 @@
+# Оқшауланған зертханалық стенд. Желі internal: true – сыртқы желіге шығу жоқ.
+name: sapar-stand
+
+networks:
+  stand:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.10.0.0/24
+
+services:
+  app:
+    build: ./app
+    environment:
+      HARDENING: ${HARDENING:-on}
+      SESSION_SECRET: ${SESSION_SECRET:?SESSION_SECRET .env ішінде болуы керек}
+      TOTP_ENC_KEY: ${TOTP_ENC_KEY:?TOTP_ENC_KEY .env ішінде болуы керек}
+      TEST_API_TOKEN: ${TEST_API_TOKEN:-}
+      DB_PATH: /app/data/app.db
+    networks:
+      stand:
+        ipv4_address: 10.10.0.10
+    cpus: 1.0
+    mem_limit: 512m
+
+  proxy:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./proxy/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/certs:ro
+    depends_on: [app]
+    networks:
+      stand:
+        ipv4_address: 10.10.0.2
+        aliases: [auth.sapar.test, auth-sapar.test]
+    cpus: 0.5
+    mem_limit: 128m
+
+  phish:
+    build: ./phish
+    environment:
+      UPSTREAM: https://auth.sapar.test
+      REAL_HOST: auth.sapar.test
+      PHISH_HOST: auth-sapar.test
+      NODE_EXTRA_CA_CERTS: /certs/ca.crt
+    volumes:
+      - ./certs/ca.crt:/certs/ca.crt:ro
+    networks:
+      stand:
+        ipv4_address: 10.10.0.20
+    cpus: 0.5
+    mem_limit: 256m
+
+  runner:
+    build: ./runner
+    profiles: [runner]
+    environment:
+      REAL: https://auth.sapar.test
+      PHISH: https://auth-sapar.test
+      PHISH_ADMIN: http://phish:4000
+      TEST_API_TOKEN: ${TEST_API_TOKEN:-}
+      NODE_EXTRA_CA_CERTS: /certs/ca.crt
+      SEED: ${SEED:-42}
+    volumes:
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - ./results:/results
+    networks:
+      stand:
+        ipv4_address: 10.10.0.30
+    cpus: 2.0
+    mem_limit: 2g

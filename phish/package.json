@@ -1,0 +1,9 @@
+{
+  "name": "sapar-phish-aitm",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ТЕК ОҚШАУЛАНҒАН СТЕНДКЕ: AitM фишинг проксиі (қорғаудың тиімділігін тексеру үшін)",
+  "type": "commonjs",
+  "scripts": { "start": "node src/phish.js", "test": "node --test --test-timeout=10000 \"test/**/*.test.js\"" },
+  "engines": { "node": ">=22" }
+}

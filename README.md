@@ -57,6 +57,14 @@ bash scripts/run-experiments.sh
 bash scripts/run-experiments.sh e1-phishing e3-totp-replay
 ```
 
+## Порталды жылдам көру (стендсіз)
+
+```bash
+bash scripts/dev-local.sh
+```
+
+`http://localhost:3000` ашыңыз. Chrome WebAuthn-ға localhost-та TLS-сіз рұқсат береді, сондықтан Windows Hello, телефон немесе YubiKey арқылы кілт қосуға болады. Құпиялар мен дерекқор әр іске қосқанда жаңадан жасалады. Фишинг демонстрациясы үшін төмендегі стенд режимі қажет.
+
 ## Нақты кілтпен демонстрация (хост браузері)
 
 1. `/etc/hosts` файлына мына жолды қосыңыз: `127.0.0.1 auth.sapar.test auth-sapar.test`

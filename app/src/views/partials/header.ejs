@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · Сапар Логистика</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">Сапар Логистика <span>қызметкерлер порталы</span></a>
+  <% if (currentUser) { %>
+  <nav>
+    <a href="/home">Басты бет</a>
+    <a href="/security">Қауіпсіздік</a>
+    <form method="post" action="/logout" class="inline">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="link" data-testid="logout">Шығу (<%= currentUser %>)</button>
+    </form>
+  </nav>
+  <% } %>
+</header>
+<main class="card">

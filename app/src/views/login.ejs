@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<h1>Порталға кіру</h1>
+<% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+<form method="post" action="/login">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label>Пайдаланушы аты <input name="username" value="<%= username %>" autocomplete="username webauthn" required></label>
+  <label>Құпиясөз <input type="password" name="password" autocomplete="current-password" required></label>
+  <button type="submit" data-testid="login-submit">Кіру</button>
+</form>
+<div class="or">немесе</div>
+<button type="button" class="secondary" id="passkey-login" data-testid="passkey-login">🔑 Passkey арқылы кіру (құпиясөзсіз)</button>
+<p class="error" data-testid="webauthn-error" hidden></p>
+<p>Аккаунт жоқ па? <a href="/register">Тіркелу</a></p>
+<meta name="csrf" content="<%= csrf %>">
+<script src="/vendor/swa.js"></script>
+<script src="/static/webauthn.js"></script>
+<%- include('partials/footer') %>

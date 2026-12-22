@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+<h1>Тіркелу</h1>
+<% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+<form method="post" action="/register">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label>Пайдаланушы аты <input name="username" value="<%= username %>" autocomplete="username" required></label>
+  <label>Құпиясөз (кемінде 10 таңба) <input type="password" name="password" autocomplete="new-password" minlength="10" required></label>
+  <button type="submit" data-testid="register-submit">Тіркелу</button>
+</form>
+<p>Аккаунтыңыз бар ма? <a href="/login">Кіру</a></p>
+<%- include('partials/footer') %>

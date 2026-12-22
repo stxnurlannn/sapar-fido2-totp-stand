@@ -79,3 +79,16 @@ test('Тест API: seed TOTP құпиясын қайтарады, reset таз�
   await request(app).post('/__test/reset').set('x-test-token', 'tkn').send({});
   assert.strictEqual(db.prepare('SELECT COUNT(*) n FROM users').get().n, 0);
 });
+
+test('Тест API: limits/clear тек шектегіштерді тазалайды, деректерді қалдырады', async () => {
+  const { app, db } = makeApp({ TEST_API_TOKEN: 'tkn', HARDENING: 'on' });
+  await request(app).post('/__test/seed').set('x-test-token', 'tkn').send({ users: [{ username: 'emp020', password: 'Passw0rd!x' }] });
+  app.locals.limiters.loginIp.hit('k');
+  for (let i = 0; i < 25; i++) app.locals.limiters.loginIp.hit('k');
+  assert.ok(app.locals.limiters.loginIp.isLocked('k'));
+  const r = await request(app).post('/__test/limits/clear').set('x-test-token', 'tkn').send({});
+  assert.strictEqual(r.status, 200);
+  assert.ok(!app.locals.limiters.loginIp.isLocked('k'));
+  assert.strictEqual(db.prepare('SELECT COUNT(*) n FROM users').get().n, 1);
+  assert.strictEqual((await request(app).post('/__test/limits/clear').set('x-test-token', 'bad').send({})).status, 403);
+});

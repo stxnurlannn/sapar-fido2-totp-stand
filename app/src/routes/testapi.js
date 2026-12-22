@@ -40,6 +40,12 @@ module.exports = function testApi({ db, config, limiters }) {
     res.json({ ok: true });
   });
 
+  // Заңды пайдаланушыны модельдейтін эксперименттер (E3, E6) үшін: деректерді қалдырып, тек шектегіштерді тазалау
+  r.post('/limits/clear', (req, res) => {
+    for (const l of Object.values(limiters)) l.clear();
+    res.json({ ok: true });
+  });
+
   r.get('/events', (req, res) => {
     const since = Number(req.query.since || 0);
     res.json({ ok: true, events: db.prepare('SELECT * FROM auth_events WHERE ts >= ? ORDER BY id').all(since) });

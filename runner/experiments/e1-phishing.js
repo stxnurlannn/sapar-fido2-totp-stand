@@ -3,7 +3,7 @@
 // ATT&CK: T1566.002 (Spearphishing Link), T1557 (Adversary-in-the-Middle), T1539 (Steal Web Session Cookie)
 const { newVictim, closeBrowser, flows, randUser } = require('../lib/browser');
 const { REAL, PHISH, jar, request, testApi, loot, clearLoot } = require('../lib/http');
-const { SERIES, hardeningMode, save, reset, groupSummary } = require('./common');
+const { SERIES, hardeningMode, save, reset, clearLimits, groupSummary } = require('./common');
 
 const N = Number(process.env.N || 10);
 const PW = 'Passw0rd!stand';
@@ -52,6 +52,7 @@ async function main() {
     for (const method of METHODS) {
       let hij = 0, pwc = 0, vok = 0;
       for (let t = 1; t <= N; t++) {
+        await clearLimits();
         const { v, username, secret } = await prepareVictim(method);
         await clearLoot();
         const r = await flows.login(v.page, PHISH, username, PW, method, { secret, timeout: 6000 });

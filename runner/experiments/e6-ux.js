@@ -3,7 +3,7 @@ const { newVictim, closeBrowser, flows, randUser } = require('../lib/browser');
 const { REAL, jar, request, csrfOf, passwordStep, testApi } = require('../lib/http');
 const totp = require('../lib/totp');
 const { mean } = require('../lib/stats');
-const { SERIES, hardeningMode, save, reset, groupSummary } = require('./common');
+const { SERIES, hardeningMode, save, reset, clearLimits, groupSummary } = require('./common');
 
 const N = Number(process.env.N || 30);
 const N_SKEW = Number(process.env.N_SKEW || 10);
@@ -32,6 +32,7 @@ async function uxSeries(s, rows, per) {
       await flows.logout(v.page);
     }
     for (let t = 1; t <= N; t++) {
+      await clearLimits();
       let secret = null;
       if (method === 'password' || method === 'totp') {
         username = randUser('e6');
@@ -61,6 +62,7 @@ async function skewSeries(s, rows, per) {
   for (const off of SKEWS) {
     let acc = 0;
     for (let t = 1; t <= N_SKEW; t++) {
+      await clearLimits();
       const username = `e6skew${s}_${off}_${t}`.replace('-', 'm');
       const { users } = await testApi('POST', '/seed', { users: [{ username, password: PW, totp: true }] });
       await totp.waitStepStart(3000);

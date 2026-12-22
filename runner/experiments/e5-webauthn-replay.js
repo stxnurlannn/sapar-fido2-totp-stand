@@ -2,7 +2,7 @@
 // Шабуылдаушы құпиясөзді біледі және заңды кірудің /webauthn/auth/verify денесін толық ұстап алған.
 const { newVictim, closeBrowser, flows, randUser } = require('../lib/browser');
 const { REAL, jar, request, csrfOf, passwordStep } = require('../lib/http');
-const { SERIES, hardeningMode, save, reset, groupSummary } = require('./common');
+const { SERIES, hardeningMode, save, reset, clearLimits, groupSummary } = require('./common');
 
 const N = Number(process.env.N || 10);
 const PW = 'Passw0rd!stand';
@@ -15,6 +15,7 @@ async function main() {
     await reset();
     let accA = 0, accB = 0;
     for (let t = 1; t <= N; t++) {
+      await clearLimits();
       const v = await newVictim();
       const username = randUser('e5');
       await flows.register(v.page, REAL, username, PW);

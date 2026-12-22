@@ -24,6 +24,9 @@ async function save(mode, name, rows, summary) {
 }
 
 const reset = () => testApi('POST', '/reset', {});
+// Заңды пайдаланушы сценарийлерінде (E3, E6) IP шектеуі өлшенетін шаманы бұрмаламауы үшін:
+// бір IP-ден жүздеген заңды кіру шынайы емес; шектеудің әсері E4-те өлшенеді.
+const clearLimits = () => testApi('POST', '/limits/clear', {});
 
 // Бірнеше топ үшін әр серияның көрсеткіштерін жинап, орташа ± std есептеу
 function groupSummary(perSeries) {
@@ -36,4 +39,4 @@ function groupSummary(perSeries) {
   return out;
 }
 
-module.exports = { SERIES, hardeningMode, save, reset, groupSummary };
+module.exports = { SERIES, hardeningMode, save, reset, clearLimits, groupSummary };

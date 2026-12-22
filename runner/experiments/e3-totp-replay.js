@@ -1,7 +1,7 @@
 // E3. Ұсталған TOTP кодын қайта қолдану (бір қадам ішінде). ATT&CK: T1111 (MFA Interception)
 const { REAL, jar, request, csrfOf, passwordStep, testApi } = require('../lib/http');
 const totp = require('../lib/totp');
-const { SERIES, hardeningMode, save, reset, groupSummary } = require('./common');
+const { SERIES, hardeningMode, save, reset, clearLimits, groupSummary } = require('./common');
 
 const N = Number(process.env.N || 30);
 const PW = 'Passw0rd!stand';
@@ -19,6 +19,7 @@ async function main() {
     await reset();
     let accepted = 0;
     for (let t = 1; t <= N; t++) {
+      await clearLimits();
       const username = `e3s${s}t${t}`;
       const { users } = await testApi('POST', '/seed', { users: [{ username, password: PW, totp: true }] });
       await totp.waitStepStart(5000);

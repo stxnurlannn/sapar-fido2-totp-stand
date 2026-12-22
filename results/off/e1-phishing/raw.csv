@@ -1,0 +1,121 @@
+series,trial,method,victim_login_ok,password_captured,otp_captured,session_hijacked,ms,detail
+1,1,password,true,true,false,true,179,
+1,2,password,true,true,false,true,162,
+1,3,password,true,true,false,true,163,
+1,4,password,true,true,false,true,176,
+1,5,password,true,true,false,true,164,
+1,6,password,true,true,false,true,165,
+1,7,password,true,true,false,true,154,
+1,8,password,true,true,false,true,169,
+1,9,password,true,true,false,true,156,
+1,10,password,true,true,false,true,151,
+1,1,totp,true,true,true,true,289,
+1,2,totp,true,true,true,true,259,
+1,3,totp,true,true,true,true,285,
+1,4,totp,true,true,true,true,279,
+1,5,totp,true,true,true,true,317,
+1,6,totp,true,true,true,true,280,
+1,7,totp,true,true,true,true,270,
+1,8,totp,true,true,true,true,271,
+1,9,totp,true,true,true,true,296,
+1,10,totp,true,true,true,true,282,
+1,1,webauthn,false,true,false,false,6249,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+1,2,webauthn,false,true,false,false,6226,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+1,3,webauthn,false,true,false,false,6220,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+1,4,webauthn,false,true,false,false,6227,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+1,5,webauthn,false,true,false,false,6228,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+1,6,webauthn,false,true,false,false,6230,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+1,7,webauthn,false,true,false,false,6255,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+1,8,webauthn,false,true,false,false,6258,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+1,9,webauthn,false,true,false,false,6227,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+1,10,webauthn,false,true,false,false,6251,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+1,1,passkey,false,false,false,false,6075,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+1,2,passkey,false,false,false,false,6096,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+1,3,passkey,false,false,false,false,6099,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+1,4,passkey,false,false,false,false,6095,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+1,5,passkey,false,false,false,false,6079,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+1,6,passkey,false,false,false,false,6100,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+1,7,passkey,false,false,false,false,6094,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+1,8,passkey,false,false,false,false,6093,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+1,9,passkey,false,false,false,false,6092,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+1,10,passkey,false,false,false,false,6087,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+2,1,password,true,true,false,true,174,
+2,2,password,true,true,false,true,163,
+2,3,password,true,true,false,true,170,
+2,4,password,true,true,false,true,172,
+2,5,password,true,true,false,true,168,
+2,6,password,true,true,false,true,154,
+2,7,password,true,true,false,true,165,
+2,8,password,true,true,false,true,162,
+2,9,password,true,true,false,true,153,
+2,10,password,true,true,false,true,173,
+2,1,totp,true,true,true,true,269,
+2,2,totp,true,true,true,true,264,
+2,3,totp,true,true,true,true,287,
+2,4,totp,true,true,true,true,278,
+2,5,totp,true,true,true,true,269,
+2,6,totp,true,true,true,true,288,
+2,7,totp,true,true,true,true,273,
+2,8,totp,true,true,true,true,273,
+2,9,totp,true,true,true,true,292,
+2,10,totp,true,true,true,true,265,
+2,1,webauthn,false,true,false,false,6218,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+2,2,webauthn,false,true,false,false,6234,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+2,3,webauthn,false,true,false,false,6230,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+2,4,webauthn,false,true,false,false,6210,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+2,5,webauthn,false,true,false,false,6268,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+2,6,webauthn,false,true,false,false,6246,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+2,7,webauthn,false,true,false,false,6233,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+2,8,webauthn,false,true,false,false,6220,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+2,9,webauthn,false,true,false,false,6243,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+2,10,webauthn,false,true,false,false,6232,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+2,1,passkey,false,false,false,false,6097,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+2,2,passkey,false,false,false,false,6080,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+2,3,passkey,false,false,false,false,6076,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+2,4,passkey,false,false,false,false,6087,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+2,5,passkey,false,false,false,false,6098,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+2,6,passkey,false,false,false,false,6075,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+2,7,passkey,false,false,false,false,6094,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+2,8,passkey,false,false,false,false,6078,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+2,9,passkey,false,false,false,false,6097,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+2,10,passkey,false,false,false,false,6077,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+3,1,password,true,true,false,true,161,
+3,2,password,true,true,false,true,158,
+3,3,password,true,true,false,true,163,
+3,4,password,true,true,false,true,170,
+3,5,password,true,true,false,true,166,
+3,6,password,true,true,false,true,158,
+3,7,password,true,true,false,true,163,
+3,8,password,true,true,false,true,155,
+3,9,password,true,true,false,true,159,
+3,10,password,true,true,false,true,182,
+3,1,totp,true,true,true,true,268,
+3,2,totp,true,true,true,true,309,
+3,3,totp,true,true,true,true,273,
+3,4,totp,true,true,true,true,294,
+3,5,totp,true,true,true,true,268,
+3,6,totp,true,true,true,true,296,
+3,7,totp,true,true,true,true,251,
+3,8,totp,true,true,true,true,250,
+3,9,totp,true,true,true,true,252,
+3,10,totp,true,true,true,true,283,
+3,1,webauthn,false,true,false,false,6232,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+3,2,webauthn,false,true,false,false,6222,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+3,3,webauthn,false,true,false,false,6227,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+3,4,webauthn,false,true,false,false,6228,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+3,5,webauthn,false,true,false,false,6221,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+3,6,webauthn,false,true,false,false,6240,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+3,7,webauthn,false,true,false,false,6266,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+3,8,webauthn,false,true,false,false,6229,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+3,9,webauthn,false,true,false,false,6225,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+3,10,webauthn,false,true,false,false,6232,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+3,1,passkey,false,false,false,false,6096,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+3,2,passkey,false,false,false,false,6068,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+3,3,passkey,false,false,false,false,6072,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+3,4,passkey,false,false,false,false,6090,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+3,5,passkey,false,false,false,false,6094,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+3,6,passkey,false,false,false,false,6077,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+3,7,passkey,false,false,false,false,6081,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+3,8,passkey,false,false,false,false,6069,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+3,9,passkey,false,false,false,false,6093,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.
+3,10,passkey,false,false,false,false,6080,Кіру сәтсіз: Әрекет тоқтатылды немесе уақыт бітті.

@@ -1,0 +1,58 @@
+{
+  "experiment": "e2-totp-bruteforce",
+  "hardening": "off",
+  "seed": 42,
+  "generatedAt": "2026-12-22T07:10:22.311Z",
+  "max_attempts": 1000,
+  "groups": {
+    "bruteforce": {
+      "attempts": {
+        "series": 3,
+        "perSeries": [
+          1000,
+          1000,
+          1000
+        ],
+        "mean": 1000,
+        "std": 0
+      },
+      "attempts_per_s": {
+        "series": 3,
+        "perSeries": [
+          83.896,
+          83.914,
+          84.868
+        ],
+        "mean": 84.226,
+        "std": 0.556
+      },
+      "locked": {
+        "series": 3,
+        "perSeries": [
+          0,
+          0,
+          0
+        ],
+        "mean": 0,
+        "std": 0
+      },
+      "success": {
+        "series": 3,
+        "perSeries": [
+          0,
+          0,
+          0
+        ],
+        "mean": 0,
+        "std": 0
+      }
+    }
+  },
+  "analytic": {
+    "p_single": 0.000003,
+    "attempts_for_50pct": 231049,
+    "effective_attempts_per_hour": 303214.1,
+    "hours_to_50pct": 0.8,
+    "p_success_after_24h": 0.9999999996698419
+  }
+}

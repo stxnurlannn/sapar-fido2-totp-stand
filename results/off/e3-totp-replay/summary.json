@@ -1,0 +1,21 @@
+{
+  "experiment": "e3-totp-replay",
+  "hardening": "off",
+  "seed": 42,
+  "generatedAt": "2026-12-22T07:10:41.004Z",
+  "n_per_series": 30,
+  "groups": {
+    "replay": {
+      "accepted_rate": {
+        "series": 3,
+        "perSeries": [
+          1,
+          1,
+          1
+        ],
+        "mean": 1,
+        "std": 0
+      }
+    }
+  }
+}

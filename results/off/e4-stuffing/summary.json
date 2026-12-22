@@ -1,0 +1,58 @@
+{
+  "experiment": "e4-stuffing",
+  "hardening": "off",
+  "seed": 42,
+  "generatedAt": "2026-12-22T07:10:52.771Z",
+  "accounts": {
+    "password_only": 20,
+    "mfa_totp": 30
+  },
+  "groups": {
+    "password_only": {
+      "compromised_rate": {
+        "series": 3,
+        "perSeries": [
+          1,
+          1,
+          1
+        ],
+        "mean": 1,
+        "std": 0
+      }
+    },
+    "mfa_totp": {
+      "compromised_rate": {
+        "series": 3,
+        "perSeries": [
+          0,
+          0,
+          0
+        ],
+        "mean": 0,
+        "std": 0
+      },
+      "stopped_at_2fa_rate": {
+        "series": 3,
+        "perSeries": [
+          1,
+          1,
+          1
+        ],
+        "mean": 1,
+        "std": 0
+      }
+    },
+    "all": {
+      "rate_limited_rate": {
+        "series": 3,
+        "perSeries": [
+          0,
+          0,
+          0
+        ],
+        "mean": 0,
+        "std": 0
+      }
+    }
+  }
+}

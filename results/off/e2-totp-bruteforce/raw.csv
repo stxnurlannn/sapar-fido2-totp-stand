@@ -1,0 +1,4 @@
+series,attempts,seconds,attempts_per_s,locked,success,p_success_theory
+1,1000,11.92,83.9,false,false,2.996e-3
+2,1000,11.92,83.9,false,false,2.996e-3
+3,1000,11.78,84.9,false,false,2.996e-3

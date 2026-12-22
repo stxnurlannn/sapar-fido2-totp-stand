@@ -1,0 +1,262 @@
+{
+  "experiment": "e6-ux",
+  "hardening": "off",
+  "seed": 42,
+  "generatedAt": "2026-12-22T07:13:35.725Z",
+  "n_per_series": 30,
+  "n_skew": 10,
+  "groups": {
+    "password": {
+      "login_ms": {
+        "series": 3,
+        "perSeries": [
+          143.842,
+          136.997,
+          141.457
+        ],
+        "mean": 140.765,
+        "std": 3.474
+      },
+      "server_ms": {
+        "series": 3,
+        "perSeries": [
+          33.19,
+          32.934,
+          32.756
+        ],
+        "mean": 32.96,
+        "std": 0.218
+      },
+      "success_rate": {
+        "series": 3,
+        "perSeries": [
+          1,
+          1,
+          1
+        ],
+        "mean": 1,
+        "std": 0
+      },
+      "user_actions": {
+        "series": 3,
+        "perSeries": [
+          3,
+          3,
+          3
+        ],
+        "mean": 3,
+        "std": 0
+      }
+    },
+    "totp": {
+      "login_ms": {
+        "series": 3,
+        "perSeries": [
+          249.28,
+          241.714,
+          251.425
+        ],
+        "mean": 247.473,
+        "std": 5.102
+      },
+      "server_ms": {
+        "series": 3,
+        "perSeries": [
+          41.39,
+          39.822,
+          42.151
+        ],
+        "mean": 41.121,
+        "std": 1.188
+      },
+      "success_rate": {
+        "series": 3,
+        "perSeries": [
+          1,
+          1,
+          1
+        ],
+        "mean": 1,
+        "std": 0
+      },
+      "user_actions": {
+        "series": 3,
+        "perSeries": [
+          5,
+          5,
+          5
+        ],
+        "mean": 5,
+        "std": 0
+      }
+    },
+    "webauthn": {
+      "login_ms": {
+        "series": 3,
+        "perSeries": [
+          251.92,
+          246.037,
+          245.165
+        ],
+        "mean": 247.707,
+        "std": 3.674
+      },
+      "server_ms": {
+        "series": 3,
+        "perSeries": [
+          45.788,
+          44.667,
+          44.543
+        ],
+        "mean": 44.999,
+        "std": 0.686
+      },
+      "success_rate": {
+        "series": 3,
+        "perSeries": [
+          1,
+          1,
+          1
+        ],
+        "mean": 1,
+        "std": 0
+      },
+      "user_actions": {
+        "series": 3,
+        "perSeries": [
+          4,
+          4,
+          4
+        ],
+        "mean": 4,
+        "std": 0
+      }
+    },
+    "passkey": {
+      "login_ms": {
+        "series": 3,
+        "perSeries": [
+          114.23,
+          117.686,
+          118.53
+        ],
+        "mean": 116.815,
+        "std": 2.278
+      },
+      "server_ms": {
+        "series": 3,
+        "perSeries": [
+          13.413,
+          13.996,
+          14.193
+        ],
+        "mean": 13.867,
+        "std": 0.406
+      },
+      "success_rate": {
+        "series": 3,
+        "perSeries": [
+          1,
+          1,
+          1
+        ],
+        "mean": 1,
+        "std": 0
+      },
+      "user_actions": {
+        "series": 3,
+        "perSeries": [
+          1,
+          1,
+          1
+        ],
+        "mean": 1,
+        "std": 0
+      }
+    },
+    "totp_skew_-90s": {
+      "accepted_rate": {
+        "series": 3,
+        "perSeries": [
+          0,
+          0,
+          0
+        ],
+        "mean": 0,
+        "std": 0
+      }
+    },
+    "totp_skew_-60s": {
+      "accepted_rate": {
+        "series": 3,
+        "perSeries": [
+          0,
+          0,
+          0
+        ],
+        "mean": 0,
+        "std": 0
+      }
+    },
+    "totp_skew_-30s": {
+      "accepted_rate": {
+        "series": 3,
+        "perSeries": [
+          1,
+          1,
+          1
+        ],
+        "mean": 1,
+        "std": 0
+      }
+    },
+    "totp_skew_0s": {
+      "accepted_rate": {
+        "series": 3,
+        "perSeries": [
+          1,
+          1,
+          1
+        ],
+        "mean": 1,
+        "std": 0
+      }
+    },
+    "totp_skew_+30s": {
+      "accepted_rate": {
+        "series": 3,
+        "perSeries": [
+          1,
+          1,
+          1
+        ],
+        "mean": 1,
+        "std": 0
+      }
+    },
+    "totp_skew_+60s": {
+      "accepted_rate": {
+        "series": 3,
+        "perSeries": [
+          0,
+          0,
+          0
+        ],
+        "mean": 0,
+        "std": 0
+      }
+    },
+    "totp_skew_+90s": {
+      "accepted_rate": {
+        "series": 3,
+        "perSeries": [
+          0,
+          0,
+          0
+        ],
+        "mean": 0,
+        "std": 0
+      }
+    }
+  }
+}

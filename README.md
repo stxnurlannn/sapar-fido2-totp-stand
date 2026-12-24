@@ -57,6 +57,20 @@ bash scripts/run-experiments.sh
 bash scripts/run-experiments.sh e1-phishing e3-totp-replay
 ```
 
+## 🚀 Жылдам қосу (қорғауға)
+
+Бір команда — стендті көтереді, дайын болғанша күтеді, нағыз сайтты **Chrome-да** өзі ашады (hosts пен сертификатты да тексереді):
+
+```bash
+bash scripts/demo.sh
+```
+
+Немесе жұмыс үстеліндегі **«🚀 Сапар демо — ҚОСУ»** таңбасын қос шертіңіз. Тоқтату: `bash scripts/demo-down.sh` (не «⏹ ТОҚТАТУ» таңбасы).
+
+Ашылған соң: тіркелу → кілт/passkey (телефон-QR) → TOTP (Google Authenticator) → жалған сайтта (`https://auth-sapar.test`) кілттің жұмыс істемеуін көрсету. Толық реті: [docs/qorgau-nusqauly.md](docs/qorgau-nusqauly.md).
+
+> Назар: телефон-QR кілт пен Google Authenticator **Chrome-да** істейді (Firefox не Claude браузерінде емес) — сертификат Chrome-ға импортталған.
+
 ## Порталды жылдам көру (стендсіз)
 
 ```bash
